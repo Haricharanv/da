@@ -1,0 +1,12 @@
+{
+  "name": "prog-02-multistage-node",
+  "version": "1.0.0",
+  "description": "Multi-stage Docker build for an Express.js microservice",
+  "scripts": {
+    "build": "mkdir -p dist && cp -r src/* dist/",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

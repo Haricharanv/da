@@ -1,0 +1,12 @@
+{
+  "name": "prog-04-git-docker-node",
+  "version": "1.0.0",
+  "description": "Git + Multi-stage Docker integration with Express.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
