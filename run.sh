@@ -10,16 +10,16 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 declare -A PROGS=(
-  [1]="prog-01-docker-flask|Flask app in python:3.11-slim (http://localhost:5000)"
-  [2]="prog-02-multistage-node|Multi-stage Express.js in node:20-alpine (http://localhost:3000)"
-  [3]="prog-03-simple-flask|Simple Flask app in python:3.12-slim (http://localhost:5001)"
-  [4]="prog-04-git-docker-node|Git + multi-stage Express.js (http://localhost:3001)"
-  [5]="prog-05-jenkins-docker|Jenkins LTS + Docker CLI via Compose (http://localhost:8080)"
-  [6]="prog-06-cicd-dockerhub-ghcr|CI/CD Node microservice for Docker Hub & GHCR (http://localhost:3002)"
-  [7]="prog-07-k8s-nginx|Kubernetes Nginx Deployment + NodePort 30080"
-  [8]="prog-08-k8s-configmap-pod|Kubernetes Pod + ConfigMap (Node.js :3000 -> pf :3008)"
-  [9]="prog-09-k8s-namespaces-labels|Kubernetes dev & prod Namespaces + labeled Pods"
-  [10]="prog-10-k8s-dashboard-cli|Kubernetes CLI monitoring & Dashboard Web UI"
+  [1]="p1|Flask app in python:3.11-slim (http://localhost:5000)"
+  [2]="p2|Multi-stage Express.js in node:20-alpine (http://localhost:3000)"
+  [3]="p3|Simple Flask app in python:3.12-slim (http://localhost:5001)"
+  [4]="p4|Git + multi-stage Express.js (http://localhost:3001)"
+  [5]="p5|Jenkins LTS + Docker CLI via Compose (http://localhost:8080)"
+  [6]="p6|CI/CD Node microservice for Docker Hub & GHCR (http://localhost:3002)"
+  [7]="p7|Kubernetes Nginx Deployment + NodePort 30080"
+  [8]="p8|Kubernetes Pod + ConfigMap (Node.js :3000 -> pf :3008)"
+  [9]="p9|Kubernetes dev & prod Namespaces + labeled Pods"
+  [10]="p10|Kubernetes CLI monitoring & Dashboard Web UI"
 )
 
 list_progs() {
@@ -27,7 +27,7 @@ list_progs() {
   echo "------------------------------------------------------"
   for i in $(seq 1 10); do
     IFS='|' read -r dir desc <<< "${PROGS[$i]}"
-    printf "  %2d) %-30s %s\n" "$i" "$dir" "$desc"
+    printf "  %2d) %-5s %s\n" "$i" "$dir" "$desc"
   done
 }
 
